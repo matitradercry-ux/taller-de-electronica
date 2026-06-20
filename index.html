@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Guía Interactiva de Componentes y Uso del Multímetro</title>
+    <style>
+        :root {
+            --bg-main: #f1f5f9;
+            --panel-bg: #ffffff;
+            --text-dark: #0f172a;
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --accent-red: #dc2626;
+            --accent-black: #1e293b;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        header h1 { margin: 0; font-size: 24px; font-weight: 800; }
+        header p { margin: 5px 0 0 0; font-size: 14px; opacity: 0.9; }
+
+        .container {
+            max-width: 1200px;
+            margin: 25px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 850px) {
+            .container { grid-template-columns: 1fr; }
+        }
+
+        /* MENÚ DE SELECCIÓN DE COMPONENTES */
+        .sidebar {
+            background-color: var(--panel-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            height: fit-content;
+        }
+
+        .sidebar h2 {
+            font-size: 15px;
+            color: #64748b;
+            margin-top: 0;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 6px;
+        }
+
+        .component-btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 12px 15px;
+            background-color: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            color: #334155;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .component-btn:hover {
+            background-color: #f0fdf4;
+            border-color: #bbf7d0;
+        }
+
+        .component-btn.active {
+            background-color: #e0f2fe;
+            border-color: var(--primary);
+            color: var(--primary-hover);
+        }
+
+        .component-btn .icon {
+            margin-right: 12px;
+            font-size: 18px;
+        }
+
+        /* PANEL DE CONTENIDO DINÁMICO */
+        .main-content {
+            background-color: var(--panel-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+
+        .comp-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0369a1;
+            margin-top: 0;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 3px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .section-box {
+            background-color: #f8fafc;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 20px;
+        }
+
+        .section-box h3 {
+            margin-top: 0;
+            margin-bottom: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #334155;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-box p, .section-box li {
+            font-size: 14.5px;
+            line-height: 1.6;
+            margin: 5px 0;
+            color: #475569;
+        }
+
+        .section-box ul {
+            padding-left: 20px;
+            margin: 5px 0;
+        }
+
+        /* ESTILOS ESPECÍFICOS PARA EL MULTÍMETRO */
+        .multimetro-box {
+            background-color: #fffbeb;
+            border: 2px dashed #fde68a;
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 20px;
+        }
+
+        .multimetro-box h3 {
+            color: #b45309;
+            margin-top: 0;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tester-step {
+            background-color: #ffffff;
+            border: 1px solid #fef3c7;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 13.5px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .step-num {
+            background-color: #f59e0b;
+            color: white;
+            font-weight: bold;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .badge-cota {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            color: white;
+        }
+        .bg-red { background-color: var(--accent-red); }
+        .bg-black { background-color: var(--accent-black); }
+        .bg-orange { background-color: #f59e0b; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>⚡ Guía de Diagnóstico de Componentes y Multímetro</h1>
+        <p>Instrumental de Laboratorio - Procedimientos Técnicos Profesionales</p>
+    </header>
+
+    <div class="container">
+        <div class="sidebar">
+            <h2>Componentes</h2>
+            <button class="component-btn active" onclick="showComponent('resistencia', this)">
+                <span class="icon">电阻</span> Resistencia Pasiva
+            </button>
+            <button class="component-btn" onclick="showComponent('potenciometro', this)">
+                <span class="icon">🎛️</span> Potenciómetro
+            </button>
+            <button class="component-btn" onclick="showComponent('diodo', this)">
+                <span class="icon">▶️|</span> Diodo Rectificador
+            </button>
+            <button class="component-btn" onclick="showComponent('led', this)">
+                <span class="icon">💡</span> LED (Diodo Emisor)
+            </button>
+            <button class="component-btn" onclick="showComponent('capacitor', this)">
+                <span class="icon">🔋</span> Capacitor / Condensador
+            </button>
+            <button class="component-btn" onclick="showComponent('inductor', this)">
+                <span class="icon">🌀</span> Inductor / Bobina
+            </button>
+            <button class="component-btn" onclick="showComponent('transistor', this)">
+                <span class="icon">🔺</span> Transistor Bipolar (BJT)
+            </button>
+        </div>
+
+        <div class="main-content" id="content-panel">
+            </div>
+    </div>
+
+    <script>
+        // BASE DE DATOS DENTRO DEL SCRIPT (Generalizado y Didáctico)
+        const componentsData = {
+            resistencia: {
+                title: "Resistencia Pasiva (Resistor)",
+                info: "Componente pasivo diseñado para introducir una oposición determinada al paso de la corriente eléctrica. Se utiliza para limitar la corriente y dividir tensiones en el circuito.",
+                conexion: "<ul><li><strong>En Serie:</strong> Las resistencias se suman de forma directa (R_total = R1 + R2 + ...). La resistencia total aumenta.</li><li><strong>En Paralelo:</strong> Se calcula mediante la inversa de la suma de las inversas. La resistencia equivalente total siempre es menor que la menor de las resistencias conectadas.</li></ul>",
+                valor: "Se identifica mediante el <strong>Código de Colores</strong> de 4 o 5 bandas impreso en su cuerpo cilíndrico, o mediante números impresos si es de tipo SMD (Montaje superficial). Su unidad es el Ohm (Ω).",
+                medicion: [
+                    "Desconectá por completo la alimentación del circuito o desoldá una pata del componente para evitar mediciones falsas a través de otros caminos del circuito.",
+                    "Colocá la punta <span class='badge-cota bg-red'>Roja</span> en el borne <strong>VΩmA</strong> y la punta <span class='badge-cota bg-black'>Negra</span> en el borne <strong>COM</strong>.",
+                    "Girá la selectora del multímetro a la zona de <strong>Óhmetro (Ω)</strong>, empezando por una escala alta si desconocés el valor, o en la escala adecuada si ya viste los colores.",
+                    "Apoyá las puntas de prueba firmemente en los dos terminales del resistor (no importa la polaridad, el resistor no tiene polaridad). Evitá tocar las puntas metálicas con tus dedos para no interferir en la lectura con la resistencia de tu propio cuerpo.",
+                    "<strong>Diagnóstico:</strong> Si el display muestra un valor cercano al teórico (considerando la banda de tolerancia), está <strong>SANO</strong>. Si muestra '1', 'OL' (Over Load) o infinito en todas las escalas, está <strong>ABIERTO</strong> (Quemado)."
+                ]
+            },
+            potenciometro: {
+                title: "Potenciómetro (Resistencia Variable)",
+                info: "Es un resistor de tres terminales cuyo valor de resistencia mecánica es ajustable manualmente girando un eje o deslizando una palanca. Funciona como un divisor de tensión.",
+                conexion: "<ul><li>Se conecta comúnmente usando sus extremos a la alimentación (+ y GND) y la pata central (cursor) saca la señal variable. Colocarlo directamente en serie sin protección puede quemar el cursor.</li></ul>",
+                valor: "Suele venir expresado con un número directo de tres dígitos (ej: '103' que significa 10 seguido de 3 ceros = 10.000 Ω o 10kΩ).",
+                medicion: [
+                    "Pone el multímetro en función de <strong>Óhmetro (Ω)</strong> con las puntas en <strong>VΩmA</strong> y <strong>COM</strong>.",
+                    "<strong>Prueba 1 (Pistas fijas):</strong> Conectá las puntas en las patitas de los extremos externos (pata 1 y pata 3). El valor medido debe ser fijo e igual al valor total de fábrica impreso en el componente, sin importar cómo gires la perilla.",
+                    "<strong>Prueba 2 (Cursor móvil):</strong> Dejá una punta en el extremo (pata 1) y pasá la otra punta a la patita central (pata 2). Girar el eje despacio de punta a punta.",
+                    "<strong>Diagnóstico:</strong> Si el valor en pantalla sube o baja de forma suave y progresiva desde 0Ω hasta el máximo sin dar saltos repentinos ni marcar infinito ('OL'), el potenciómetro está <strong>SANO</strong>. Si da saltos abruptos o interrupciones, la pista de carbón interna está dañada."
+                ]
+            },
+            diodo: {
+                title: "Diodo Rectificador",
+                info: "Componente semiconductor que permite el paso de la corriente eléctrica en un solo sentido (Polarización Directa) y la bloquea en el sentido contrario (Polarización Inversa). Tiene dos terminales: Ánodo (+) y Cátodo (-).",
+                conexion: "<ul><li><strong>En Serie:</strong> Conduce solo si el Ánodo está al positivo respecto al Cátodo. Deja caer una tensión aproximada de 0.7V (si es de Silicio).</li><li><strong>En Paralelo:</strong> No es común colocarlos en paralelo directo, ya que debido a las diferencias de fabricación, uno conducirá más corriente que el otro y podría dañarse.</li></ul>",
+                valor: "No se calcula un valor numérico por código; se lee el código del modelo grabado con láser (ej. 1N4007) para buscar su corriente máxima y voltaje inverso en su hoja de datos (Datasheet). El Cátodo se identifica físicamente por una **línea de color gris o blanca** pintada en el cuerpo.",
+                medicion: [
+                    "Asegurate de que el componente no tenga tensión externa.",
+                    "Insertá la punta <span class='badge-cota bg-red'>Roja</span> en <strong>VΩmA</strong> y la <span class='badge-cota bg-black'>Negra</span> en <strong>COM</strong>.",
+                    "Girá la perilla del tester al símbolo del diodo (<span class='badge-cota bg-orange'>▶️|</span>).",
+                    "<strong>Prueba Directa:</strong> Apoyá la punta Roja en el Ánodo (pata sin línea) y la Negra en el Cátodo (pata con la línea). El display debe marcar la caída de tensión del semiconductor, típicamente entre <strong>0.5V y 0.8V (500 a 800 mV)</strong>.",
+                    "<strong>Prueba Inversa:</strong> Invertí las puntas (Roja en Cátodo con línea, Negra en Ánodo). El display debe marcar <strong>'OL' o '1'</strong> (indica circuito abierto/bloqueo absoluto).",
+                    "<strong>Diagnóstico:</strong> Si cumple ambas pruebas, está <strong>SANO</strong>. Si marca '0.000' o pita en ambos lados, está en <strong>CORTOCIRCUITO</strong>. Si marca 'OL' en ambos sentidos, está <strong>ABIERTO</strong>."
+                ]
+            },
+            led: {
+                title: "LED (Diodo Emisor de Luz)",
+                info: "Es un tipo especial de diodo que emite fotones (luz) cuando es atravesado por una corriente eléctrica en polarización directa. Cuenta con Ánodo (+) y Cátodo (-).",
+                conexion: "<ul><li><strong>¡Crucial!:</strong> Siempre debe tener un resistor conectado en serie para limitar la corriente, de lo contrario se destruye instantáneamente al superar su voltaje umbral.</li></ul>",
+                valor: "Su valor característico es su caída de tensión de trabajo (Vf) y su corriente nominal (típicamente 20mA), que varía según el color físico del LED.",
+                medicion: [
+                    "Configurá el multímetro en el modo de <strong>Diodo (<span class='badge-cota bg-orange'>▶️|</span>)</strong>.",
+                    "Identificá los terminales: el terminal más largo es el Ánodo (+) y el lado plano del plástico del LED corresponde al Cátodo (-).",
+                    "Colocá la punta <span class='badge-cota bg-red'>Roja</span> en el Ánodo y la punta <span class='badge-cota bg-black'>Negra</span> en el Cátodo.",
+                    "<strong>Diagnóstico:</strong> En la mayoría de los multímetros (que aplican suficiente voltaje en sus puntas), el LED va a destellar o **encenderse tenuemente** en pantalla y arrojará un valor de voltaje de juntura alto. Si invertís las puntas no debe prender ni marcar nada ('OL'). Si está quemado, no encenderá en ningún sentido."
+                ]
+            },
+            capacitor: {
+                title: "Capacitor / Condensador",
+                info: "Componente pasivo capaz de almacenar energía eléctrica temporalmente en forma de campo eléctrico entre sus placas internas y liberarla cuando el circuito lo requiera. Se usa para filtrar señales, acoples y fuentes de alimentación.",
+                conexion: "<ul><li><strong>En Serie:</strong> La capacitancia total disminuye (se calcula de forma inversa, igual que las resistencias en paralelo).</li><li><strong>En Paralelo:</strong> Las capacidades se suman directamente (C_total = C1 + C2 + ...). Aumenta la capacidad de almacenamiento del banco.</li></ul>",
+                valor: "En los electrolíticos se lee directamente impreso en el cuerpo (ej: 470µF / 25V). ¡Ojo con la polaridad de la pata corta que es el negativo! En los cerámicos/poliéster se usa el código de tres dígitos expresado en picofaradios (ej: 104 = 100.000 pF = 100nF).",
+                medicion: [
+                    "<strong>¡¡MUY IMPORTANTE!!:</strong> Antes de tocar el capacitor con el multímetro, debés cortocircuitar sus terminales con una resistencia o un destornillador aislado para **descargarlo por completo**. Un capacitor cargado puede quemar el multímetro al instante.",
+                    "Si tu multímetro tiene la función de <strong>Capacímetro (F)</strong>, seleccioná la escala adecuada, poné las puntas correspondientes respetando la polaridad si el componente es electrolítico.",
+                    "<strong>Prueba alternativa (Modo Óhmetro - Estimativa rápida):</strong> Si no tenés capacímetro, ponelo en escala alta de Ohms (ej. 20kΩ) y tocá las patas.",
+                    "<strong>Diagnóstico:</strong> El valor en pantalla debe arrancar bajo e ir **subiendo progresivamente hasta marcar infinito ('OL')**. Esto indica que el capacitor retiene carga de la batería del tester. Si se queda fijo en cero, está en <strong>CORTO</strong>. Si marca infinito desde el segundo uno, está <strong>SECO/ABIERTO</strong>."
+                ]
+            },
+            inductor: {
+                title: "Inductor / Bobina",
+                info: "Componente pasivo compuesto por espiras de alambre de cobre enrollado sobre un núcleo (de aire, ferrita o hierro). Almacena energía en forma de campo magnético cuando circula corriente por él. Se opone a los cambios bruscos de corriente.",
+                conexion: "<ul><li><strong>En Serie:</strong> Los valores de inductancia se suman (L_total = L1 + L2 + ...).</li><li><strong>En Paralelo:</strong> Disminuye la inductancia equivalente (fórmula inversa).</li></ul>",
+                valor: "Su unidad es el Henrio (H). Físicamente, las bobinas pequeñas tipo resistencia usan bandas de colores (en microhenrios, µH), mientras que los choques grandes tienen marcado directo de código.",
+                medicion: [
+                    "Retirá la bobina del circuito de alimentación.",
+                    "Colocá el multímetro en la escala más baja del <strong>Óhmetro (200 Ω)</strong> o en la función de <strong>Continuidad (Aviso sonoro/Beep 🔊)</strong>.",
+                    "Conectá las puntas a ambos extremos de la bobina.",
+                    "<strong>Diagnóstico:</strong> Dado que es básicamente un cable largo enrollado, debe marcar una **resistencia muy baja** (pocos Ohms) y activar el pitido de continuidad. Si el multímetro marca un valor extremadamente alto o infinito ('OL'), significa que el alambre interno se cortó y la bobina está <strong>ABIERTA / DEFECTUOSA</strong>."
+                ]
+            },
+            transistor: {
+                title: "Transistor Bipolar (BJT - NPN / PNP)",
+                info: "Componente semiconductor activo de tres terminales: Base (B), Colector (C) y Emisor (E). Funciona principalmente como un interruptor electrónico controlado por corriente o como un amplificador de señales.",
+                conexion: "<ul><li>No se conecta en serie o paralelo de forma simple. Se asocia mediante configuraciones específicas (Emisor común, Base común, Colector común) regulando las uniones mediante resistencias externas fijas.</li></ul>",
+                valor: "Se identifica por la nomenclatura impresa en su cara plástica o metálica (ej. BC547, TIP41C) para buscar su distribución de pines (Pinout) y ganancia (hFE) en el manual.",
+                medicion: [
+                    "Un transistor BJT se puede modelar didácticamente como **dos diodos internamente unidos** por sus bases.",
+                    "Configurá el multímetro en prueba de <strong>Diodos (<span class='badge-cota bg-orange'>▶️|</span>)</strong>.",
+                    "Para un transistor tipo NPN: Apoyá la punta <span class='badge-cota bg-red'>Roja</span> fija en la Base (B). Luego tocá con la punta <span class='badge-cota bg-black'>Negra</span> el Colector (C) y después el Emisor (E).",
+                    "<strong>Resultados esperados:</strong> En ambos casos debe medir la juntura de un diodo (entre 0.5V y 0.7V). La lectura Base-Emisor suele ser unos pocos milivoltios *más alta* que Base-Colector.",
+                    "Hacé las mediciones inversas (Negra fija en Base) y mediciones entre Colector y Emisor directo: todas deben dar **abierto absoluto ('OL')**.",
+                    "<strong>Diagnóstico:</strong> Si se leen caídas correctas solo desde la Base hacia los terminales, el transistor está <strong>SANO</strong>. Si pita o marca continuidad entre cualquier pin (especialmente Colector y Emisor), se encuentra quemado en <strong>CORTOCIRCUITO</strong>."
+                ]
+            }
+        };
+
+        // FUNCIÓN PARA RENDERIZAR DINÁMICAMENTE EL CONTENIDO
+        function showComponent(compId, element) {
+            // Manejo de clases activas en los botones
+            const buttons = document.querySelectorAll('.component-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            if(element) element.classList.add('active');
+
+            const data = componentsData[compId];
+            const panel = document.getElementById('content-panel');
+
+            // Generar los pasos del multímetro en bloques independientes estructurados
+            let pasosHtml = "";
+            data.medicion.forEach((paso, index) => {
+                pasosHtml += `
+                    <div class="tester-step">
+                        <div class="step-num">${index + 1}</div>
+                        <div>${paso}</div>
+                    </div>
+                `;
+            });
+
+            // Inyección del layout HTML limpio
+            panel.innerHTML = `
+                <h1 class="comp-title">${data.title}</h1>
+                
+                <div class="section-box">
+                    <h3>ℹ️ Descripción y Función</h3>
+                    <p>${data.info}</p>
+                </div>
+
+                <div class="section-box">
+                    <h3>🔌 Comportamiento en Circuito (Serie / Paralelo)</h3>
+                    <div>${data.conexion}</div>
+                </div>
+
+                <div class="section-box">
+                    <h3>📐 ¿Cómo determinar su valor de fábrica?</h3>
+                    <p>${data.valor}</p>
+                </div>
+
+                <div class="multimetro-box">
+                    <h3>🛠️ Procedimiento de Medición con Multímetro</h3>
+                    <p style="font-size: 13px; color: #78350f; font-weight: bold; margin-bottom: 12px; margin-top:0;">
+                        Siga estrictamente el siguiente orden de operaciones para asegurar la integridad del instrumento:
+                    </p>
+                    ${pasosHtml}
+                </div>
+            `;
+        }
+
+        // Carga inicial automática de la guía con la Resistencia
+        document.addEventListener("DOMContentLoaded", () => {
+            showComponent('resistencia', document.querySelector('.component-btn.active'));
+        });
+    </script>
+</body>
+</html>
